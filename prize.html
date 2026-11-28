@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ของรางวัล · SWEET GACHA</title>
+  <meta name="description" content="ของรางวัลทั้งหมดและอัตราการออก">
+  <meta name="theme-color" content="#f9e6e9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f9e6e9' stroke='%23c2a06a' stroke-width='3'/%3E%3Cpath d='M14 26h36c0 12-7 20-18 20s-18-8-18-20z' fill='%23e9b9c3' stroke='%23c2a06a' stroke-width='2'/%3E%3Cellipse cx='32' cy='48' rx='20' ry='4' fill='%23fff' stroke='%23c2a06a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="prize" data-auth="optional">
+  <div id="app-header"></div>
+
+  <main class="page-pad">
+    <div class="container">
+      <div class="page-hero">
+        <span class="eyebrow">La Collection</span>
+        <h1>ของรางวัล</h1>
+        <p class="th-serif">คอลเลกชันของขวัญทั้งหมด พร้อมประกาศอัตราการออกและจำนวนคงเหลือแบบเรียลไทม์</p>
+      </div>
+      <div class="center" style="margin-bottom:30px">
+        <div class="tabs" id="prizeTabs">
+          <button data-tab="all" class="active">ของรางวัลทั้งหมด</button>
+          <button data-tab="rates">อัตราการออก</button>
+          <button data-tab="mine">รางวัลของฉัน</button>
+        </div>
+      </div>
+
+      <section data-panel="all">
+        <div class="toolbar"><div class="filters" id="tierFilter"></div><span class="small muted" id="prizeCount"></span></div>
+        <div class="prize-grid" id="prizeGrid"></div>
+      </section>
+
+      <section data-panel="rates" class="hidden">
+        <div class="card framed">
+          <div class="card-title"><h3>ประกาศอัตราการออกรางวัล</h3><span class="small muted">คำนวณจาก Probability ÷ ผลรวมของรางวัลที่ยังมี Stock</span></div>
+          <div class="grid grid-4" id="tierSummary" style="margin-bottom:22px"></div>
+          <div class="table-wrap"><table class="table"><thead><tr><th></th><th>รางวัล</th><th>ระดับ</th><th class="num">มูลค่า</th><th class="num">Stock</th><th class="num">โอกาสออก</th></tr></thead><tbody id="rateTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section data-panel="mine" class="hidden">
+        <div id="mineWrap"></div>
+      </section>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/prize.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>กระเป๋าเงิน · SWEET GACHA</title>
+  <meta name="description" content="เติมเงินเข้ากระเป๋า SWEET GACHA">
+  <meta name="theme-color" content="#f9e6e9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f9e6e9' stroke='%23c2a06a' stroke-width='3'/%3E%3Cpath d='M14 26h36c0 12-7 20-18 20s-18-8-18-20z' fill='%23e9b9c3' stroke='%23c2a06a' stroke-width='2'/%3E%3Cellipse cx='32' cy='48' rx='20' ry='4' fill='%23fff' stroke='%23c2a06a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="wallet" data-auth="required">
+  <div id="app-header"></div>
+
+  <main class="page-pad">
+    <div class="container">
+      <div class="page-hero">
+        <span class="eyebrow">Le Porte-monnaie</span>
+        <h1>กระเป๋าเงิน</h1>
+        <p class="th-serif">เติมเงินเข้ากระเป๋า เพื่อนำไปแลกเป็น Spin สำหรับหมุนตู้ Tea Cabinet</p>
+      </div>
+      <div class="wallet-hero">
+        <div class="balance-card">
+          <div class="bc-label">Wallet Balance</div>
+          <div class="bc-amount" data-bind="balance">฿0</div>
+          <div class="bc-row">
+            <div><span>Spin คงเหลือ</span><b data-bind="spins">0</b></div>
+            <div><span>เติมเงินสะสม</span><b id="sumTopup">฿0</b></div>
+            <div><span>ใช้ซื้อ Spin</span><b id="sumSpent">฿0</b></div>
+          </div>
+          <div class="pearl-line"></div>
+        </div>
+        <div class="card framed card-pink" style="display:flex;flex-direction:column;justify-content:center">
+          <h3>ใช้ยอดเงินซื้อ Spin</h3>
+          <p class="muted small">100 บาท = 1 Spin · 500 บาท = 5 Spins · 1,000 บาท = 10 Spins</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="buy-spin.html" class="btn">ไปหน้าซื้อ Spin</a><a href="gacha.html" class="btn btn-ghost">ไปหมุน Gacha</a></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="align-items:start">
+        <div class="card framed">
+          <div class="card-title"><h3>เติมเงิน</h3><span class="pill pill-warn">โหมดจำลอง</span></div>
+          <form id="topupForm" novalidate>
+            <label class="field" style="margin-bottom:8px"><span style="font-weight:600;color:var(--rose-700);font-size:.9rem">เลือกจำนวนเงิน</span></label>
+            <div class="amount-grid" id="amountGrid"></div>
+            <div class="field">
+              <label for="customAmount">หรือระบุจำนวนเอง</label>
+              <div class="input-group"><span class="prefix">฿</span><input class="input" id="customAmount" type="number" inputmode="decimal" min="50" step="1" placeholder="เช่น 1,500"></div>
+              <span class="hint" id="amountHint"></span>
+            </div>
+            <label style="font-weight:600;color:var(--rose-700);font-size:.9rem;display:block;margin-bottom:8px">ช่องทางชำระเงิน</label>
+            <div class="method-grid" id="methodGrid"></div>
+            <div class="form-error" id="topupError"></div>
+            <button class="btn btn-block btn-lg" id="topupBtn" type="submit">เติมเงิน</button>
+            <p class="small muted center" style="margin:12px 0 0">Demo: ระบบจะจำลองการชำระเงินสำเร็จ ไม่มีการตัดเงินจริง</p>
+          </form>
+        </div>
+        <div class="card framed">
+          <div class="card-title"><h3>รายการล่าสุด</h3><a href="history.html#transactions" class="small">ดูทั้งหมด</a></div>
+          <div id="walletTx"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/wallet.js"></script>
+</body>
+</html>

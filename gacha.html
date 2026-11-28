@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gacha · SWEET GACHA</title>
+  <meta name="description" content="หมุนตู้ Gacha สไตล์ Luxury Tea Cabinet">
+  <meta name="theme-color" content="#f9e6e9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f9e6e9' stroke='%23c2a06a' stroke-width='3'/%3E%3Cpath d='M14 26h36c0 12-7 20-18 20s-18-8-18-20z' fill='%23e9b9c3' stroke='%23c2a06a' stroke-width='2'/%3E%3Cellipse cx='32' cy='48' rx='20' ry='4' fill='%23fff' stroke='%23c2a06a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="gacha" data-auth="optional">
+  <div id="app-header"></div>
+
+  <main class="page-pad">
+    <div class="container">
+      <div class="page-hero" style="padding-top:10px">
+        <span class="eyebrow">Le Cabinet</span>
+        <h1>The Tea Cabinet</h1>
+        <p class="th-serif">หมุนปุ่มทองบนตู้ เพื่อรับแคปซูลไข่มุกหนึ่งใบ แล้วเปิดดูของขวัญที่ซ่อนอยู่ภายใน</p>
+      </div>
+      <div class="gacha-layout">
+        <aside class="side-panel">
+          <div class="card framed spin-balance">
+            <span class="eyebrow">Your Spins</span>
+            <div class="big"><span data-bind="spins" id="spinCount">0</span> <small>SPIN</small></div>
+            <p class="small muted" style="margin:6px 0 16px">ยอดเงิน <b data-bind="balance">฿0</b></p>
+            <a href="buy-spin.html" class="btn btn-gold btn-block btn-sm">ซื้อ Spin เพิ่ม</a>
+          </div>
+          <div class="card framed">
+            <div class="card-title"><h3>Salon Whispers</h3></div>
+            <div class="feed" id="gachaFeed"></div>
+          </div>
+        </aside>
+
+        <div class="gacha-stage">
+          <div class="stage-floor"></div>
+          <div id="cabinetMount"></div>
+          <div class="spin-controls">
+            <button class="btn btn-lg" id="spin1">หมุน 1 ครั้ง</button>
+            <button class="btn btn-gold btn-lg" id="spin5">หมุน 5 ครั้ง</button>
+            <button class="btn btn-ghost btn-lg" id="spin10">หมุน 10 ครั้ง</button>
+          </div>
+          <p class="small muted center" id="spinHint" style="margin-top:14px"></p>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card framed">
+            <div class="card-title"><h3>อัตราการออก</h3><a href="prize.html#rates" class="small">ทั้งหมด</a></div>
+            <div class="tier-bar" id="tierBar"></div>
+            <div class="rate-list" id="rateList"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="reveal" id="reveal" aria-hidden="true">
+    <div class="rays"></div>
+    <div class="reveal-inner" id="revealInner"></div>
+  </div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
+  <div id="app-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/cabinet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/gacha.js"></script>
+</body>
+</html>

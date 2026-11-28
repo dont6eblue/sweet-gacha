@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ห้องน้ำชาส่วนตัวของคุณหนู · SWEET GACHA</title>
+  <meta name="description" content="SWEET GACHA เว็บสุ่มกาชาออนไลน์สไตล์ Sweet Pastel Café — Afternoon Tea, Pearl & Lace">
+  <meta name="theme-color" content="#f9e6e9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f9e6e9' stroke='%23c2a06a' stroke-width='3'/%3E%3Cpath d='M14 26h36c0 12-7 20-18 20s-18-8-18-20z' fill='%23e9b9c3' stroke='%23c2a06a' stroke-width='2'/%3E%3Cellipse cx='32' cy='48' rx='20' ry='4' fill='%23fff' stroke='%23c2a06a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home" data-auth="optional">
+  <div id="app-header"></div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal-up">
+          <span class="eyebrow">Bienvenue au Salon</span>
+          <h1>ห้องน้ำชาส่วนตัว<br>ของ<em>คุณหนู</em></h1>
+          <p class="lead th-serif">จิบชายามบ่ายท่ามกลางลูกไม้และไข่มุก แล้วหมุนตู้ Gacha สุดหรู เพื่อเปิดรับของขวัญล้ำค่า ตั้งแต่ชุดถ้วยชาพอร์ซเลน จนถึง Luxury Gift Box</p>
+          <div class="hero-cta">
+            <a href="gacha.html" class="btn btn-lg">เริ่มหมุน Gacha</a>
+            <a href="prize.html" class="btn btn-ghost btn-lg">ดูของรางวัล</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="statPrizes">—</strong><span>ของรางวัลในคอลเลกชัน</span></div>
+            <div><strong id="statLegend">—</strong><span>โอกาส Legendary</span></div>
+            <div><strong>฿100</strong><span>ต่อ 1 Spin</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal-up">
+          <div class="halo"></div>
+          <div class="doily"></div>
+          <div id="heroCabinet"></div>
+          <div class="float-el f1" data-icon="teapot"></div>
+          <div class="float-el f2" data-icon="flower"></div>
+          <div class="float-el f3" data-icon="cake"></div>
+          <div class="float-el f4" data-icon="pearl"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-band"></div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">The Ritual</span>
+          <h2>พิธีจิบชาแห่งโชค</h2>
+          <div class="ornament"><span>❦</span></div>
+          <p>เพียง 4 ขั้นตอนอันแสนละมุน จากการเติมเงิน จนถึงการเปิดแคปซูลรับรางวัล</p>
+        </div>
+        <div class="steps">
+          <div class="card framed step card-hover reveal-up"><div class="step-ic" data-icon="giftcard"></div><h3>เติมเงิน</h3><p>เติมเข้ากระเป๋าผ่าน PromptPay บัตรเครดิต หรือ TrueMoney</p></div>
+          <div class="card framed step card-hover reveal-up"><div class="step-ic" data-icon="macaron"></div><h3>ซื้อ Spin</h3><p>100 บาท = 1 Spin · 500 = 5 · 1,000 = 10 Spins</p></div>
+          <div class="card framed step card-hover reveal-up"><div class="step-ic" data-icon="teacup"></div><h3>หมุน Gacha</h3><p>หมุนปุ่มทองบนตู้ Tea Cabinet แล้วรอแคปซูลไข่มุก</p></div>
+          <div class="card framed step card-hover reveal-up"><div class="step-ic" data-icon="luxurybox"></div><h3>รับรางวัล</h3><p>เปิดแคปซูล เก็บเข้าคอลเลกชัน และขอรับของจริง</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">Collection Tiers</span>
+          <h2>ระดับของรางวัล</h2>
+          <div class="ornament"><span>✦</span></div>
+          <p>อัตราการออกคำนวณจาก Probability และ Stock จริงของแต่ละรางวัล ณ ขณะนี้</p>
+        </div>
+        <div class="tier-showcase" id="tierShowcase"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">Featured Treasures</span>
+          <h2>ของรางวัลไฮไลต์</h2>
+          <div class="ornament"><span>❦</span></div>
+        </div>
+        <div class="prize-grid" id="featuredPrizes"></div>
+        <div class="center" style="margin-top:34px"><a href="prize.html" class="btn btn-ghost">ดูของรางวัลทั้งหมด</a></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="eyebrow">Tea Menu</span>
+          <h2>แพ็กเกจ Spin</h2>
+          <div class="ornament"><span>✦</span></div>
+        </div>
+        <div class="packages" id="homePackages"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container grid grid-2" style="align-items:center;gap:40px">
+        <div class="reveal-up">
+          <span class="eyebrow">Salon Whispers</span>
+          <h2>รางวัลล่าสุดในห้องน้ำชา</h2>
+          <p class="muted">ความโชคดีที่เพิ่งถูกเปิดออกจากแคปซูลของคุณหนูท่านอื่น ๆ</p>
+          <a href="gacha.html" class="btn">ลองเสี่ยงโชคบ้าง</a>
+        </div>
+        <div class="card framed reveal-up"><div class="feed" id="recentFeed"></div></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-band reveal-up">
+          <span class="eyebrow">An Invitation</span>
+          <h2>เชิญคุณหนูร่วมจิบชายามบ่าย</h2>
+          <p class="muted" style="max-width:520px;margin:0 auto 24px">สมัครสมาชิกวันนี้ แล้วเริ่มสะสมคอลเลกชันของขวัญแสนหวานของคุณ</p>
+          <a href="login.html#register" class="btn btn-gold btn-lg" id="ctaJoin">สมัครสมาชิก</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/cabinet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
