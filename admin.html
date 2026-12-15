@@ -1,37 +1,25 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin Dashboard · SWEET GACHA</title>
-  <meta name="description" content="ระบบจัดการหลังบ้าน SWEET GACHA">
-  <meta name="theme-color" content="#f9e6e9">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f9e6e9' stroke='%23c2a06a' stroke-width='3'/%3E%3Cpath d='M14 26h36c0 12-7 20-18 20s-18-8-18-20z' fill='%23e9b9c3' stroke='%23c2a06a' stroke-width='2'/%3E%3Cellipse cx='32' cy='48' rx='20' ry='4' fill='%23fff' stroke='%23c2a06a' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2.1">
-</head>
-<body data-page="admin" data-auth="admin">
-  <div id="app-header"></div>
-
-  <main class="page-pad">
-    <div class="container">
-      <div class="page-hero" style="padding-bottom:28px">
-        <span class="eyebrow">Back of House</span>
-        <h1>Admin Dashboard</h1>
-        <p class="th-serif">จัดการของรางวัล Probability Stock แพ็กเกจ และผู้ใช้งาน</p>
-      </div>
-      <div id="adminRoot"></div>
-    </div>
-  </main>
-  <div id="app-footer"></div>
-  <script src="js/config.js?v=2.1"></script>
-  <script src="js/storage.js?v=2.1"></script>
-  <script src="js/api.js?v=2.1"></script>
-  <script src="js/vendor/supabase.js?v=2.1"></script>
-  <script src="js/supabase-api.js?v=2.1"></script>
-  <script src="js/icons.js?v=2.1"></script>
-  <script src="js/app.js?v=2.1"></script>
-  <script src="js/admin.js?v=2.1"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f9e6e9"><link rel="stylesheet" href="css/style.css"><title>Admin · SWEET GACHA</title></head>
+<body data-page="admin"><div id="app-header"></div>
+<main class="page-pad"><div class="container"><div class="page-hero" style="padding-top:10px"><h1>ตรวจสลิป & ผลรางวัล</h1></div>
+<p><input id="key" type="password" placeholder="ADMIN_KEY" style="padding:10px;border-radius:10px;border:1px solid #e3dfdc"> <button class="btn btn-sm" id="load">โหลดข้อมูล</button></p>
+<div class="card framed" style="overflow-x:auto"><h3>ออเดอร์</h3><table id="orders" style="width:100%;font-size:.9rem;border-collapse:collapse"></table></div>
+<div class="card framed" style="overflow-x:auto;margin-top:18px"><h3>ผลการสุ่ม (ใครได้อะไร)</h3><table id="spins" style="width:100%;font-size:.9rem;border-collapse:collapse"></table></div>
+</div></main><div id="app-footer"></div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/icons.js"></script><script src="js/app.js"></script>
+<script>
+SG.app.ready(function () {
+  const E = SG.util.esc, k = () => document.getElementById('key').value;
+  const row = (c, h) => '<tr style="border-bottom:1px solid #eee">' + c.map(x => '<' + (h ? 'th' : 'td') + ' style="padding:6px;text-align:left">' + x + '</' + (h ? 'th' : 'td') + '>').join('') + '</tr>';
+  async function load() { try {
+    const d = await SG.net.get({ action: 'admin', key: k() });
+    document.getElementById('orders').innerHTML = row(['รหัส', 'ชื่อ/ติดต่อ', 'แพ็กเกจ', 'ยอด', 'สถานะ', 'สลิป', 'จัดการ'], 1) + d.orders.map(o => row([E(o.id), E(o.name) + '<br>' + E(o.contact), E(o.packageName) + ' (' + o.spinsUsed + '/' + o.spins + ')', o.amount, E(o.status),
+      o.slipUrl ? '<a href="' + E(o.slipUrl) + '" target="_blank">ดูสลิป</a>' : '-',
+      o.status === 'PENDING' ? '<button class="btn btn-sm" data-s="APPROVED" data-id="' + E(o.id) + '">อนุมัติ</button> <button class="btn btn-sm btn-ghost" data-s="REJECTED" data-id="' + E(o.id) + '">ปฏิเสธ</button>' : ''])).join('');
+    document.getElementById('spins').innerHTML = row(['เวลา', 'ออเดอร์', 'ชื่อ', 'รางวัล', 'ระดับ'], 1) + d.spins.map(s => row([E(new Date(s.createdAt).toLocaleString('th-TH')), E(s.orderId), E(s.name), E(s.prizeName), E(s.tier)])).join('');
+  } catch (e) { SG.app.handleError(e); } }
+  document.getElementById('load').onclick = load;
+  document.getElementById('orders').onclick = async e => { const b = e.target.closest('[data-s]'); if (!b) return;
+    const note = b.dataset.s === 'REJECTED' ? prompt('เหตุผล (แสดงให้ลูกค้าเห็น)') || '' : '';
+    try { await SG.net.post({ action: 'adminSet', key: k(), id: b.dataset.id, status: b.dataset.s, note }); load(); } catch (x) { SG.app.handleError(x); } };
+});
+</script></body></html>
